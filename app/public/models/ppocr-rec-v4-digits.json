@@ -1,0 +1,1 @@
+{"model": "ppocr-rec-v4", "classes": 6625, "keep": [0, 26, 93, 25, 94, 632, 631, 933, 29, 27, 1109], "_note": "Output columns for CTC blank + digits 0-9, from the model's own character list (metadata 'character')."}

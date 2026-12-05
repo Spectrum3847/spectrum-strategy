@@ -1,0 +1,345 @@
+name: Devices
+
+on:
+  schedule:
+
+    - cron: "17 10 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run every project even when its pass marker exists
+        type: boolean
+        default: false
+      repeat_each:
+        description: Run each project this many times on fresh data (flake hunt; ignores pass markers)
+        type: number
+        default: 1
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devices
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPO: Spectrum3847/SpectrumStrategy
+  FIREBASE_TOOLS: 14.24.1
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.pick.outputs.sha }}
+      hash: ${{ steps.pick.outputs.hash }}
+      matrix: ${{ steps.pick.outputs.matrix }}
+      run: ${{ steps.pick.outputs.run }}
+    steps:
+
+      - name: Checkout the snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: develop
+          persist-credentials: false
+
+      - name: Hash what the harness reads
+        id: hash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          files="$(git ls-files app assets firestore.rules firebase.json \
+                    .github/workflows/devices.yml)"
+          [ -n "$files" ] || { echo "nothing to hash"; exit 1; }
+          hash="$(git ls-files -z app assets firestore.rules firebase.json \
+                    .github/workflows/devices.yml \
+                  | xargs -0 sha256sum | sha256sum | cut -c1-32)"
+          week="$(date -u +%G-%V)"
+          echo "hash=w$week-$hash" >> "$GITHUB_OUTPUT"
+
+      - name: Look up the ipad marker
+        id: ipad
+        if: ${{ !inputs.force && (inputs.repeat_each || 1) <= 1 }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: marker
+          key: devices-pass-v1-ipad-${{ steps.hash.outputs.hash }}
+          lookup-only: true
+
+      - name: Look up the iphone marker
+        id: iphone
+        if: ${{ !inputs.force && (inputs.repeat_each || 1) <= 1 }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: marker
+          key: devices-pass-v1-iphone-${{ steps.hash.outputs.hash }}
+          lookup-only: true
+
+      - name: Look up the pixel marker
+        id: pixel
+        if: ${{ !inputs.force && (inputs.repeat_each || 1) <= 1 }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: marker
+          key: devices-pass-v1-pixel-${{ steps.hash.outputs.hash }}
+          lookup-only: true
+
+      - name: Look up the laptop marker
+        id: laptop
+        if: ${{ !inputs.force && (inputs.repeat_each || 1) <= 1 }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: marker
+          key: devices-pass-v1-laptop-${{ steps.hash.outputs.hash }}
+          lookup-only: true
+
+      - name: Look up the firefox marker
+        id: firefox
+        if: ${{ !inputs.force && (inputs.repeat_each || 1) <= 1 }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: marker
+          key: devices-pass-v1-firefox-${{ steps.hash.outputs.hash }}
+          lookup-only: true
+
+      - name: Look up the safari marker
+        id: safari
+        if: ${{ !inputs.force && (inputs.repeat_each || 1) <= 1 }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: marker
+          key: devices-pass-v1-safari-${{ steps.hash.outputs.hash }}
+          lookup-only: true
+
+      - name: Pick the projects to run
+        id: pick
+        env:
+          HASH: ${{ steps.hash.outputs.hash }}
+          HIT_IPAD: ${{ steps.ipad.outputs.cache-hit }}
+          HIT_IPHONE: ${{ steps.iphone.outputs.cache-hit }}
+          HIT_PIXEL: ${{ steps.pixel.outputs.cache-hit }}
+          HIT_LAPTOP: ${{ steps.laptop.outputs.cache-hit }}
+          HIT_FIREFOX: ${{ steps.firefox.outputs.cache-hit }}
+          HIT_SAFARI: ${{ steps.safari.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          entries=()
+          for p in ipad iphone pixel laptop firefox safari; do
+            var="HIT_${p^^}"
+            if [ "${!var:-}" = true ]; then
+              echo "$p passed on this content already; skipping."
+              continue
+            fi
+            case "$p" in
+              ipad | iphone | safari) browser=webkit ;;
+              pixel | laptop) browser=chromium ;;
+              firefox) browser=firefox ;;
+            esac
+            entries+=("{\"project\":\"$p\",\"browser\":\"$browser\"}")
+          done
+          joined=$(IFS=,; echo "${entries[*]}")
+          sha=$(git rev-parse HEAD)
+          run=false
+          [ "${#entries[@]}" -gt 0 ] && run=true
+          {
+            echo "sha=$sha"
+            echo "hash=$HASH"
+            echo "matrix=[$joined]"
+            echo "run=$run"
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          package_json_file: app/package.json
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: |
+            app/pnpm-lock.yaml
+            app/e2e/pnpm-lock.yaml
+
+      - name: Build the emulator app
+        working-directory: app
+        env:
+          E2E_BUILD_ONLY: "1"
+        run: bash e2e/run.sh
+
+      - name: Upload the build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dist-e2e
+          path: app/dist-e2e
+          retention-days: 1
+          overwrite: true
+
+  devices:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ (inputs.repeat_each || 1) > 1 && 120 || 30 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout the snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          package_json_file: app/package.json
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: |
+            app/pnpm-lock.yaml
+            app/e2e/pnpm-lock.yaml
+
+      - name: Set up Java for the emulators
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Install the Firebase CLI
+        run: npm install -g firebase-tools@${{ env.FIREBASE_TOOLS }}
+
+      - name: Cache the emulator jars
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ env.FIREBASE_TOOLS }}
+
+      - name: Download the build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: dist-e2e
+          path: app/dist-e2e
+
+      - name: Install the harness
+        working-directory: app/e2e
+        run: pnpm install --frozen-lockfile --ignore-workspace
+
+      - name: Read the Playwright version
+        id: playwright
+        working-directory: app/e2e
+        run: |
+          version=$(grep -m1 -oP '^  playwright-core@\K[0-9.]+' pnpm-lock.yaml)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "image=$ImageOS-$RUNNER_ARCH" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the browser
+        id: browser
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}-${{ matrix.browser }}
+
+      - name: Install the browser
+        if: steps.browser.outputs.cache-hit != 'true'
+        working-directory: app/e2e
+        run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Install the browser libraries
+        if: steps.browser.outputs.cache-hit == 'true'
+        working-directory: app/e2e
+        run: pnpm exec playwright install-deps ${{ matrix.browser }}
+
+      - name: Run ${{ matrix.project }}
+        working-directory: app
+        env:
+          E2E_PROJECTS: ${{ matrix.project }}
+          E2E_OUT: ${{ github.workspace }}/out
+          E2E_PREBUILT: "1"
+          E2E_REPEAT: ${{ inputs.repeat_each || 1 }}
+        run: bash e2e/run.sh
+
+      - name: Record the pass
+        env:
+          HASH: ${{ needs.plan.outputs.hash }}
+        run: mkdir marker && echo "$HASH" > marker/pass
+
+      - name: Save the pass marker
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: marker
+          key: devices-pass-v1-${{ matrix.project }}-${{ needs.plan.outputs.hash }}
+
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: out-${{ matrix.project }}
+          path: out
+          retention-days: 7
+          overwrite: true
+
+  report-failure:
+    needs: [plan, build, devices]
+    if: >-
+      always() &&
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Open or update the failure issue on the private repo
+        env:
+          GH_TOKEN: ${{ secrets.NIGHTLY_ALERT_TOKEN }}
+          PLAN: ${{ needs.plan.result }}
+          BUILD: ${{ needs.build.result }}
+          DEVICES: ${{ needs.devices.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::warning::NIGHTLY_ALERT_TOKEN is not set; cannot report the failure to $SOURCE_REPO."
+            exit 0
+          fi
+
+          title="Browser checks are failing on the mirror"
+          {
+            echo "The mirror's daily browser run did not succeed. A test failed or the"
+            echo "audit found a small tap target, a control past the viewport edge or a"
+            echo "page that scrolls sideways. Each project's results are in its own"
+            echo "artifact on the run."
+            echo
+            echo "\`cancelled\` usually means a job hit its timeout."
+            echo
+            echo "Plan: $PLAN"
+            echo "Build: $BUILD"
+            echo "Devices: $DEVICES"
+            echo
+            echo "Run: $RUN_URL"
+          } > body.md
+
+          existing="$(gh issue list --repo "$SOURCE_REPO" --state open \
+                      --search "$title in:title" --json number,title \
+                      --jq "[.[] | select(.title == \"$title\")] | .[0].number // empty")"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$SOURCE_REPO" --body-file body.md
+            echo "Commented on #$existing."
+          else
+            gh issue create --repo "$SOURCE_REPO" --title "$title" --body-file body.md
+          fi
