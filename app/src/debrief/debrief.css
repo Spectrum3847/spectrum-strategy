@@ -1,0 +1,89 @@
+.debrief-q {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.debrief-q > legend {
+  padding: 0;
+}
+
+.debrief-qbox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+
+.debrief-partner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.debrief-partner > .team-ref {
+  min-width: 4em;
+  font-weight: 700;
+}
+
+.retro-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.retro-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lessons {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.retro-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.coach-view > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  cursor: pointer;
+}
+
+.coach-view > summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.coach-view > summary h2 {
+  margin: 0;
+}
+
+.coach-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.retro-add {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
