@@ -1,0 +1,18 @@
+import { useSyncExternalStore } from "react";
+
+export const railMin = 600;
+export const sidebarMin = 1024;
+
+const subscribeWidth = (notify: () => void) => {
+  window.addEventListener("resize", notify);
+  return () => window.removeEventListener("resize", notify);
+};
+
+export const useMinWidth = (min: number) =>
+  useSyncExternalStore(
+    subscribeWidth,
+    () => window.innerWidth >= min,
+    () => true,
+  );
+
+export const useWide = () => useMinWidth(railMin);

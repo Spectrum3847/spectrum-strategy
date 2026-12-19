@@ -1,0 +1,734 @@
+.trex-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trex-view {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: var(--chip);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.trex-view[aria-current="page"] {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.trex-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trex-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.trex-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rating {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rating-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.rating-option {
+  position: relative;
+  display: flex;
+}
+
+.rating-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.rating-option span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border-radius: var(--radius);
+  background: var(--chip);
+  color: var(--ink);
+  font-size: var(--fs-title);
+  font-weight: 700;
+}
+
+.rating-option input:checked + span {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.rating-option input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.rating-ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.trex-rating {
+  margin: 0;
+  font-weight: 700;
+}
+
+.trex-text {
+  min-height: 10em;
+}
+
+.trex-teams {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trex-team {
+  border-radius: var(--radius-box);
+  background: var(--surface);
+}
+
+.trex-team summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  min-height: var(--tap);
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.trex-team-name {
+  font-size: var(--fs-section);
+  font-weight: 700;
+}
+
+.trex-team-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 12px 12px;
+}
+
+.trex-open {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.trex-team-body h3 {
+  font-size: var(--fs-secondary);
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.trex-reports {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trex-reports li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+
+.trex-reports li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.trex-body {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 70ch;
+}
+
+.trex-corrected {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.trex-assigns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trex-assign {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-box);
+  background: var(--surface);
+}
+
+.trex-assign[data-mine="true"] {
+  background: var(--surface-2);
+}
+
+.trex-assign h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: var(--fs-section);
+}
+
+.trex-you {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.trex-assign h4 {
+  margin: 0 0 4px;
+  font-size: var(--fs-secondary);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.trex-assign-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.trex-assign-cols li {
+  overflow-wrap: anywhere;
+}
+
+.trex-assign-teams {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 4px;
+}
+
+.trex-assign-teams li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.trex-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trex-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trex-edit-head,
+.trex-row,
+.trex-add,
+.trex-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.trex-edit-head .input,
+.trex-row .input,
+.trex-add .input {
+  flex: 1 1 160px;
+  width: auto;
+  min-width: 0;
+}
+
+.trex-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trex-icon {
+  min-width: var(--tap);
+  padding: 0;
+}
+
+.trex-remove {
+  align-self: flex-start;
+}
+
+.trex-confirm-text {
+  flex: 1 1 200px;
+}
+
+.trex-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trex-card-head h3 {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.trex-assign > p {
+  margin: 0;
+}
+
+.trex-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trex-retired {
+  margin: 0;
+}
+
+.trait-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.trait-badge[data-slot="1"] {
+  background: var(--positive);
+  color: var(--page);
+}
+
+.trait-badge[data-slot="2"] {
+  background: var(--phase-teleop);
+  color: var(--page);
+}
+
+.trait-badge[data-slot="3"] {
+  background: var(--ink);
+  color: var(--page);
+}
+
+.trait-badge[data-slot="4"] {
+  background: var(--muted);
+  color: var(--page);
+}
+
+.trait-look {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-box);
+  background: var(--surface);
+}
+
+.trait-look p {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-width: 70ch;
+}
+
+.trait-spot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-box);
+  background: var(--surface-2);
+}
+
+.trait-spot[data-slot="1"] {
+  border-color: var(--positive);
+}
+
+.trait-spot[data-slot="2"] {
+  border-color: var(--phase-teleop);
+}
+
+.trait-spot[data-slot="3"] {
+  border-color: var(--ink);
+}
+
+.trait-spot[data-slot="4"] {
+  border-color: var(--muted);
+}
+
+.trait-spot h2 {
+  margin: 0;
+  font-size: var(--fs-title);
+}
+
+.trait-spot-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--fs-secondary);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.trait-teams {
+  margin: 0;
+}
+
+.trait-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trait-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.trait-card-head h2 {
+  margin: 0;
+  font-size: var(--fs-section);
+}
+
+.trait-tiles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trait-tile {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-box);
+  background: var(--surface);
+}
+
+.trait-tile[data-empty="true"] {
+  border-style: dashed;
+  background: transparent;
+}
+
+.trait-tile-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.trait-tile h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: var(--fs-section);
+}
+
+.trait-you {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.trait-text,
+.trait-empty {
+  margin: 0;
+  overflow-wrap: anywhere;
+  max-width: 70ch;
+}
+
+.trait-text {
+  white-space: pre-line;
+}
+
+.trait-empty {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.trait-edit {
+  width: 100%;
+}
+
+.guide-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 70ch;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.guide-row[data-on="true"] {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.guide-num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--chip);
+  font-weight: 700;
+}
+
+.guide-row[data-on="true"] .guide-num {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.trex-views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.trex-card-head .trait-badge {
+  width: 22px;
+  height: 22px;
+  font-size: var(--fs-label);
+}
+
+.trex-edit-name {
+  flex: 1 1 160px;
+  margin: 0;
+}
+
+.trait-tile-body .trait-text[data-clamped="true"] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.trait-more {
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.traits-layout {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.traits-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.traits-list h3 {
+  margin: 8px 0 0;
+  font-size: var(--fs-section);
+}
+
+.traits-list .trex-add,
+.trait-items {
+  width: 100%;
+}
+
+.trait-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trait-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-box);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trait-item[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.trait-item[data-retired="true"] {
+  border-style: dashed;
+}
+
+.trait-item-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.trait-unsaved {
+  flex: none;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--warn);
+}
+
+.trait-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-box);
+  background: var(--surface);
+}
+
+.trait-editor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.trait-editor-head h3 {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--fs-section);
+}
+
+.trait-retired-tag {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--warn);
+}
+
+.trait-editor-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.trait-editor-fields,
+.trait-editor-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trait-editor-preview h4,
+.trait-editor-preview p {
+  margin: 0;
+}
+
+.trait-editor-text {
+  min-height: 8em;
+}
+
+.trait-count {
+  font-size: var(--fs-secondary);
+  color: var(--muted);
+}
+
+.trait-count[data-over="true"] {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .traits-layout {
+    grid-template-columns: minmax(240px, 300px) 1fr;
+  }
+}
+
+@media (min-width: 1200px) {
+  .trait-editor-grid {
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .trait-editor-preview {
+    position: sticky;
+    top: 12px;
+  }
+}
