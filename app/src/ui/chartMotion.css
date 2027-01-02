@@ -1,0 +1,88 @@
+.cm-grow,
+.cm-growx {
+  transform-box: fill-box;
+}
+.cm-grow {
+  transform-origin: 50% 100%;
+}
+.cm-growx {
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="wait"] .cm-grow {
+    transform: scaleY(0);
+  }
+  [data-motion="wait"] .cm-growx {
+    transform: scaleX(0);
+  }
+  [data-motion="wait"] .cm-fade {
+    opacity: 0;
+  }
+  [data-motion="wait"] .cm-draw {
+    opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  [data-motion="in"] .cm-grow {
+    animation: cm-grow-y var(--chart-motion) var(--chart-ease) both;
+  }
+  [data-motion="in"] .cm-growx {
+    animation: cm-grow-x var(--chart-motion) var(--chart-ease) both;
+  }
+  [data-motion="in"] .cm-fade {
+    animation: cm-fade var(--chart-motion) var(--chart-ease) both;
+  }
+  [data-motion="in"] .cm-draw {
+    stroke-dasharray: 1;
+    animation: cm-draw var(--chart-motion) var(--chart-ease) both;
+  }
+
+  [data-rows="wait"] .cm-row {
+    opacity: 0;
+  }
+  [data-rows="in"] .cm-row {
+    animation: cm-rise var(--chart-motion) var(--chart-ease) var(--d, 0ms) both;
+  }
+
+  [data-rows="in"] .cm-row [data-heat] {
+    animation: cm-tint var(--chart-motion) var(--chart-ease)
+      calc(var(--d, 0ms) + 80ms) both;
+  }
+}
+
+@keyframes cm-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes cm-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes cm-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cm-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes cm-tint {
+  from {
+    background-color: transparent;
+  }
+}

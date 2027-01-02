@@ -1,0 +1,64 @@
+.worth-list,
+.rank-captains {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.now-label-sm {
+  font-weight: 700;
+}
+
+.rank-matches li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.rank-captains li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  min-height: var(--tap);
+  border-top: 1px solid var(--hairline);
+}
+
+.rank-matches li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.rank-captains li:first-child {
+  border-top: 0;
+}
+
+.rank-captains .grow {
+  flex: 1 1 8em;
+}
+
+.rank-captains .chance {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.rank-more summary {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.plan-b {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rank-matches .later-label {
+  justify-content: flex-start;
+}

@@ -1,0 +1,86 @@
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rv-list,
+.rv-copies {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-box);
+}
+
+.rv-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.rv-copy-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.rv-flag {
+  color: var(--error);
+  font-size: var(--fs-secondary);
+}
+
+.rv-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-secondary);
+}
+
+.rv-reasons li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rv-reasons li[data-kind="against"] {
+  color: var(--error);
+}
+
+.rv-mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.rv-tag {
+  padding: 0 8px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  color: var(--accent);
+  font-size: var(--fs-secondary);
+}
+
+.btn.rv-choice {
+  white-space: normal;
+  padding-block: 8px;
+}
+
+.rv-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}

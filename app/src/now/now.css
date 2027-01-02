@@ -1,0 +1,283 @@
+.now {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.now-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 16px;
+}
+
+.now-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.now-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: var(--fs-title);
+  font-weight: 700;
+}
+
+.now-away {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.alliance {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.alliance-caption {
+  font-size: var(--fs-secondary);
+  color: var(--muted);
+}
+
+.alliance-teams {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.alliance-teams li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+  border-radius: var(--radius);
+}
+
+.alliance-teams li[data-us="true"] {
+  background: var(--surface-2);
+}
+
+.us {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.later {
+  display: flex;
+  flex-direction: column;
+}
+
+.later li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.later li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.later-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.later-label {
+  min-width: var(--tap);
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+}
+
+a.later-label {
+  color: var(--accent);
+}
+
+.later-with {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 4px;
+}
+
+.now-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.now-section h3 {
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+.gaps {
+  display: flex;
+  flex-direction: column;
+}
+
+.gaps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+}
+
+.attention {
+  display: flex;
+  flex-direction: column;
+}
+
+.attention-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 0;
+}
+
+.attention-item + .attention-item {
+  border-top: 1px solid var(--hairline);
+}
+
+.attention-text {
+  flex: 1 1 16em;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8em, 1fr));
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.figures dt {
+  font-size: var(--fs-secondary);
+  color: var(--muted);
+}
+
+.figures dd {
+  margin: 0;
+  font-size: var(--fs-section);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sofar-seg,
+.phase-seg {
+  stroke: var(--surface);
+  stroke-width: 1;
+}
+
+.phase-chart {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+
+.phase-label,
+.phase-total {
+  fill: var(--ink);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.phase-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: var(--fs-secondary);
+  color: var(--muted);
+}
+
+.phase-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.phase-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.phase-edges {
+  display: flex;
+  flex-direction: column;
+  max-width: 360px;
+}
+
+.phase-edges li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.phase-edges li:first-child {
+  border-top: 0;
+}
+
+.snapshot {
+  display: flex;
+  flex-direction: column;
+}
+
+.snapshot li {
+  display: grid;
+  grid-template-columns: 1.5em auto minmax(0, 1fr) auto 3em;
+  align-items: center;
+  gap: 0 12px;
+  min-height: var(--tap);
+  border-top: 1px solid var(--hairline);
+}
+
+.snapshot li:first-child {
+  border-top: 0;
+}
+
+.snapshot-place {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.snapshot-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snapshot-points {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.snapshot .spark {
+  margin-left: 0;
+}

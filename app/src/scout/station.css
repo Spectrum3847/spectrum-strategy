@@ -1,0 +1,25 @@
+.station-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.station-list p {
+  margin: 0;
+}
+
+.saved-list .outbox.upcoming li {
+  justify-content: flex-start;
+  align-items: baseline;
+}
+
+.up-match {
+  min-width: 48px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.up-scout {
+  margin-left: auto;
+  text-align: right;
+}
